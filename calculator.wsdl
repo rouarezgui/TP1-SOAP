@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="CalculatorService"
+  targetNamespace="http://example.com/calculator"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://example.com/calculator"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Types de données -->
+  <types>
+    <xsd:schema targetNamespace="http://example.com/calculator">
+      <xsd:element name="CalculatorRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="a" type="xsd:float"/>
+            <xsd:element name="b" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CalculatorResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CelsiusToFahrenheitRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="celsius" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CelsiusToFahrenheitResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="fahrenheit" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FahrenheitToCelsiusRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="fahrenheit" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FahrenheitToCelsiusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="celsius" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CelsiusToKelvinRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="celsius" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CelsiusToKelvinResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="kelvin" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <!-- Messages -->
+  <message name="CalculatorInput">
+    <part name="parameters" element="tns:CalculatorRequest"/>
+  </message>
+  <message name="CalculatorOutput">
+    <part name="parameters" element="tns:CalculatorResponse"/>
+  </message>
+  <message name="CelsiusToFahrenheitInput">
+    <part name="parameters" element="tns:CelsiusToFahrenheitRequest"/>
+  </message>
+  <message name="CelsiusToFahrenheitOutput">
+    <part name="parameters" element="tns:CelsiusToFahrenheitResponse"/>
+  </message>
+  <message name="FahrenheitToCelsiusInput">
+    <part name="parameters" element="tns:FahrenheitToCelsiusRequest"/>
+  </message>
+  <message name="FahrenheitToCelsiusOutput">
+    <part name="parameters" element="tns:FahrenheitToCelsiusResponse"/>
+  </message>
+  <message name="CelsiusToKelvinInput">
+    <part name="parameters" element="tns:CelsiusToKelvinRequest"/>
+  </message>
+  <message name="CelsiusToKelvinOutput">
+    <part name="parameters" element="tns:CelsiusToKelvinResponse"/>
+  </message>
+
+  <!-- Port Type (Interface) -->
+  <portType name="CalculatorPortType">
+    <operation name="Add">
+      <input message="tns:CalculatorInput"/>
+      <output message="tns:CalculatorOutput"/>
+    </operation>
+    <operation name="Subtract">
+      <input message="tns:CalculatorInput"/>
+      <output message="tns:CalculatorOutput"/>
+    </operation>
+    <operation name="Multiply">
+      <input message="tns:CalculatorInput"/>
+      <output message="tns:CalculatorOutput"/>
+    </operation>
+    <operation name="Divide">
+      <input message="tns:CalculatorInput"/>
+      <output message="tns:CalculatorOutput"/>
+    </operation>
+    <!-- Exercice 1 -->
+    <operation name="Modulo">
+      <input message="tns:CalculatorInput"/>
+      <output message="tns:CalculatorOutput"/>
+    </operation>
+    <!-- EXERCICE 2 : Opération Power ajoutée -->
+    <operation name="Power">
+      <input message="tns:CalculatorInput"/>
+      <output message="tns:CalculatorOutput"/>
+    </operation>
+  </portType>
+
+  <portType name="TemperaturePortType">
+    <operation name="CelsiusToFahrenheit">
+      <input message="tns:CelsiusToFahrenheitInput"/>
+      <output message="tns:CelsiusToFahrenheitOutput"/>
+    </operation>
+    <operation name="FahrenheitToCelsius">
+      <input message="tns:FahrenheitToCelsiusInput"/>
+      <output message="tns:FahrenheitToCelsiusOutput"/>
+    </operation>
+    <operation name="CelsiusToKelvin">
+      <input message="tns:CelsiusToKelvinInput"/>
+      <output message="tns:CelsiusToKelvinOutput"/>
+    </operation>
+  </portType>
+
+  <!-- Binding -->
+  <binding name="CalculatorBinding" type="tns:CalculatorPortType">
+    <soap:binding style="document"
+      transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="Add">
+      <soap:operation soapAction="Add"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="Subtract">
+      <soap:operation soapAction="Subtract"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="Multiply">
+      <soap:operation soapAction="Multiply"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="Divide">
+      <soap:operation soapAction="Divide"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <!-- Exercice 1 -->
+    <operation name="Modulo">
+      <soap:operation soapAction="Modulo"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <!-- EXERCICE 2 : Binding Power ajouté -->
+    <operation name="Power">
+      <soap:operation soapAction="Power"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <binding name="TemperatureBinding" type="tns:TemperaturePortType">
+    <soap:binding style="document"
+      transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CelsiusToFahrenheit">
+      <soap:operation soapAction="CelsiusToFahrenheit"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="FahrenheitToCelsius">
+      <soap:operation soapAction="FahrenheitToCelsius"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="CelsiusToKelvin">
+      <soap:operation soapAction="CelsiusToKelvin"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <!-- Service -->
+  <service name="CalculatorService">
+    <port name="CalculatorPort" binding="tns:CalculatorBinding">
+      <soap:address location="http://localhost:8000/calculator"/>
+    </port>
+  </service>
+  <service name="TemperatureService">
+    <port name="TemperaturePort" binding="tns:TemperatureBinding">
+      <soap:address location="http://localhost:8000/calculator"/>
+    </port>
+  </service>
+
+</definitions>
+
+
+
